@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kavyashi Trar, AI and data portfolio</title>
+<meta name="description" content="Final-year computer science student in Jaipur building retrieval-augmented AI applications and data pipelines, with measured results.">
+<meta property="og:title" content="Kavyashi Trar, AI and data portfolio">
+<meta property="og:description" content="Retrieval-augmented AI applications and data pipelines, with measured results.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#d9d2f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23231942'/%3E%3Crect x='5' y='13' width='22' height='9' fill='%23ffe14d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+
+<div class="hero">
+  <header class="bar wrap">
+    <nav aria-label="Main">
+      <a href="#work">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="button" href="assets/Kavyashi_Trar_Resume.pdf" download>Download resume</a>
+  </header>
+
+  <main class="wrap intro">
+    <div class="pitch">
+      <h1>Kavyashi Trar builds AI search and data pipelines, then tests whether they’re right.</h1>
+      <p>I’m a final-year computer science student at Manipal University Jaipur, graduating in 2027. I interned with the voicebot analytics team at Bharti Airtel, and I’m looking for roles in AI engineering and data.</p>
+    </div>
+
+    <section class="ask" aria-labelledby="ask-title" hidden>
+      <h2 id="ask-title">Ask about my work</h2>
+      <form id="ask-form">
+        <label class="sr" for="q">Your question</label>
+        <input id="q" type="text" autocomplete="off" maxlength="160" placeholder="Have you worked with SQL?">
+        <button class="button" type="submit">Ask</button>
+      </form>
+      <div id="answer" class="answer" aria-live="polite"></div>
+      <div class="suggest" id="suggest" aria-label="Example questions">
+        <button type="button">What did you do at Airtel?</button>
+        <button type="button">How do you evaluate your AI systems?</button>
+        <button type="button">Do you know Power BI?</button>
+        <button type="button">Can you fly a helicopter?</button>
+      </div>
+      <p class="how">This is keyword search (BM25) over my resume, running in your browser. It quotes what it finds and says so when it finds nothing.</p>
+    </section>
+  </main>
+</div>
+
+<section id="work" class="wrap">
+  <h2 class="big">Projects</h2>
+
+  <article id="beauty" class="project">
+    <div class="text">
+      <h3>Which beauty products should a brand fix first?</h3>
+      <p>I cleaned 1.09 million raw Sephora skincare reviews in Python, modelled them in a PostgreSQL star schema, and wrote SQL rules that turn “improve customer satisfaction” into a list of products to act on.</p>
+      <ul>
+        <li>83 products flagged to fix and 153 to promote.</li>
+        <li>24 totals match between Python and PostgreSQL, and all 9 SQL quality checks pass.</li>
+        <li>The load runs in one transaction, so a failed check saves nothing.</li>
+      </ul>
+      <p class="tools">Python, pandas, PostgreSQL, Power BI, DAX</p>
+      <p><a href="https://github.com/Kavyashitrar17/beauty-product-analysis">Beauty product analysis on GitHub</a></p>
+    </div>
+    <div class="shots">
+      <a href="assets/beauty-actions.webp"><img src="assets/beauty-actions.webp" width="1920" height="1077" alt="Power BI page listing products to fix, reposition or promote, with charts of the most common complaints: breakouts 21.2%, price 20.5% and dryness 19.4%."></a>
+      <a href="assets/beauty-overview.webp"><img loading="lazy" src="assets/beauty-overview.webp" width="1920" height="1077" alt="Power BI overview page: 968,233 reviews, 4.30 average rating and 10.4% low-star reviews."></a>
+    </div>
+  </article>
+
+  <article id="faq" class="project flip">
+    <div class="text">
+      <h3>My first benchmark said 98%. It was wrong.</h3>
+      <p>I built a chatbot that answers Airtel support questions in English and Hinglish from 340 FAQs. When I audited its first accuracy score, I found the test questions were reworded copies of the FAQs themselves.</p>
+      <p>I rebuilt the evaluation with a held-out set of questions the system had never seen. Reranking lifted top-3 accuracy from 67.9% to 78.6%, which is lower than 98% and far more useful.</p>
+      <ul>
+        <li>Refuses questions that aren’t about Airtel services.</li>
+        <li>Adds a caution when an answer isn’t supported by the FAQs.</li>
+        <li>73 automated tests run on every push.</li>
+      </ul>
+      <p class="tools">Python, FastAPI, Streamlit, FAISS, BM25, Ollama</p>
+      <p><a href="https://github.com/Kavyashitrar17/FAQ_ASSISTANT">Airtel FAQ Assistant on GitHub</a></p>
+    </div>
+    <div class="result">
+      <table>
+        <caption>How often the right FAQ is in the top 3, on 56 unseen questions</caption>
+        <thead><tr><th scope="col">Search method</th><th scope="col">Top 3</th><th scope="col">95% interval</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Meaning only (FAISS)</th><td>71.4%</td><td>59 to 82%</td></tr>
+          <tr><th scope="row">Keywords only (BM25)</th><td>71.4%</td><td>59 to 82%</td></tr>
+          <tr><th scope="row">Both, combined</th><td>67.9%</td><td>55 to 79%</td></tr>
+          <tr><th scope="row">Both, then reranked</th><td><mark>78.6%</mark></td><td>66 to 87%</td></tr>
+        </tbody>
+      </table>
+      <p>With 56 questions the intervals overlap, so I treat this as promising and not settled.</p>
+    </div>
+  </article>
+
+  <article id="intellivault" class="project">
+    <div class="text">
+      <h3>IntelliVault answers questions about your PDFs and shows the page</h3>
+      <p>Upload documents, ask in plain language, and get a short answer with the pages it came from. Built in a team of two with Prakrit Mishra.</p>
+      <ul>
+        <li>The right evidence reaches the top 5 results 90% of the time, up from 62%, on 50 questions over 226 pages.</li>
+        <li>47 of 50 answers graded correct by a second LLM.</li>
+        <li>All 12 questions the documents couldn’t answer were declined.</li>
+      </ul>
+      <p class="tools">Python, FastAPI, Streamlit, FAISS, BM25, Groq, Docker</p>
+      <p><a href="https://github.com/Kavyashitrar17/Intellivault">IntelliVault on GitHub</a></p>
+    </div>
+    <div class="shots">
+      <a href="assets/intellivault.webp"><img loading="lazy" src="assets/intellivault.webp" width="1200" height="760" alt="IntelliVault answering a question about cloud service models, with the source PDF and the passage it used."></a>
+    </div>
+  </article>
+</section>
+
+<section id="experience" class="wrap split">
+  <h2 class="big">Experience</h2>
+  <div>
+    <article class="job">
+      <h3>Voicebot Intern, Bharti Airtel</h3>
+      <p class="when">May to July 2026, post-call analytics for prepaid</p>
+      <p>I compared what the voicebot thought customers wanted with what they actually said in the call transcripts, and traced where conversations broke down across sentiment, effort, resolution and drop-off. The recurring failure patterns I found went into team discussions on improving the bot.</p>
+      <p>Alongside that work I started the <a href="#faq">FAQ assistant</a> on my own initiative.</p>
+    </article>
+    <article class="job">
+      <h3>Frontend Intern, 1Stop.ai</h3>
+      <p class="when">July to September 2025</p>
+      <p>I built reusable React and Tailwind CSS components for an existing application, connected them to REST APIs, and tested the endpoints in Postman.</p>
+    </article>
+  </div>
+</section>
+
+<section id="skills" class="wrap split">
+  <h2 class="big">Skills</h2>
+  <dl>
+    <div><dt>AI and LLMs</dt><dd>Retrieval-augmented generation, hybrid search, reranking, FAISS, BM25, prompt engineering, LLM evaluation, Ollama, Groq</dd></div>
+    <div><dt>Data</dt><dd>SQL, PostgreSQL, MySQL, MongoDB, data modelling, pandas, ETL pipelines, data quality checks, Power BI, DAX</dd></div>
+    <div><dt>Development</dt><dd>Python, FastAPI, JavaScript, React, REST APIs, Streamlit, Docker, Git, GitHub Actions, AWS fundamentals</dd></div>
+  </dl>
+</section>
+
+<section id="education" class="wrap split">
+  <h2 class="big">Education</h2>
+  <div>
+    <h3>B.Tech in Computer Science and Engineering</h3>
+    <p class="when">Manipal University Jaipur, August 2023 to 2027 (expected)</p>
+    <p>CGPA 8.03 out of 10. Coursework includes data structures and algorithms, object-oriented programming, machine learning, and AI and soft computing.</p>
+    <h3>Certifications</h3>
+    <ul>
+      <li>Intro to Retrieval Augmented Generation, Duke University on Coursera</li>
+      <li>Intro to AI and Machine Learning, Google Cloud</li>
+      <li>AWS Cloud Fundamentals, AWS Academy</li>
+    </ul>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2 class="big">Hiring? I’d like to hear about it.</h2>
+    <p>I’m based in Jaipur and open to relocating to Bengaluru or Mumbai.</p>
+    <p class="mail"><a href="mailto:trarkavyashi@gmail.com">trarkavyashi@gmail.com</a></p>
+    <p class="links">
+      <a href="https://linkedin.com/in/kavyashi-trar">LinkedIn</a>
+      <a href="https://github.com/Kavyashitrar17">GitHub</a>
+      <a href="assets/Kavyashi_Trar_Resume.pdf" download>Download resume</a>
+    </p>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
