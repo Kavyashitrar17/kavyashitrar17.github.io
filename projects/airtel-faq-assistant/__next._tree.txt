@@ -1,0 +1,7 @@
+:HL["/_next/static/chunks/1trtzk25pl1v2.css","style"]
+:HL["/_next/static/media/0344c0a4a9df02b3-s.p.171shbaxyastj.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/e63b65bb308a9351-s.p.3j3877k49yy0l.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"airtel-faq-assistant","s":[]},"h":131168,"c":"$Q3"}]]
+1:[["children",{"s":"projects","h":262240,"c":"$Q2"}]]
+0:{"b":"N47G1GTpcTm14qcpt5F6l","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
